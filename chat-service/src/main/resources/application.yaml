@@ -1,0 +1,29 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: chat-service
+
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/spring_ai_demo
+    username: spring
+    password: spring
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+  ai:
+    openai:
+      api-key: ${API_KEY_GEMINI}
+      chat:
+        base-url: https://generativelanguage.googleapis.com
+        completions-path: /v1beta/openai/chat/completions
+        options:
+          model: gemini-2.0-flash
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
